@@ -15,11 +15,12 @@ if(reviewGroups().length)throw Error('Own-account movement needs no further revi
 const output=report();
 if(output.includes('Money received')||output.includes('Change transaction type'))throw Error('Receipt controls leaked into report');
 if(!nav('home').includes('Statements')||nav('home').includes('Search'))throw Error('Wrong navigation');
-if(stats(state.transactions).spend!==172350)throw Error('Spending total incorrect: '+stats(state.transactions).spend);
+const totals=stats(state.transactions);if(totals.total!==3008700||totals.saved!==545000||Object.keys(totals.cats).sort().join()!=='Food & drinks,Gifts,Health,Rent,Savings,Shopping')throw Error('Money out or categories incorrect: '+totals.total);
+if(report().includes('Repeated recipients'))throw Error('Repeated recipients was removed');
 openCategory(cats.indexOf('Food & drinks'));
 const food=categoryDetail();
-if(state.view!=='categoryDetail'||!food.includes('POS purchase')||food.includes('Salary — October')||food.includes('Rent contribution'))throw Error('Category details show incorrect transactions');
-if(!food.includes(fmt(49950)))throw Error('Food total does not match its transactions');
+if(state.view!=='categoryDetail'||!food.includes('POS purchase')||food.includes('Salary — October')||food.includes('Rent — yearly payment'))throw Error('Category details show incorrect transactions');
+if(!food.includes(fmt(179950)))throw Error('Food total does not match its transactions');
 if(!report().includes('category-link'))throw Error('Report categories must be interactive');
 state.intro=0;const intro0=welcome();state.intro=1;const intro1=welcome();state.intro=2;const intro2=welcome();
 if(!intro0.includes('intro-orbit')||!intro1.includes('sorting-scene')||!intro2.includes('story-scene'))throw Error('Onboarding needs three different scenes');

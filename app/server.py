@@ -46,14 +46,20 @@ def transaction(date,description,amount,direction,idx):
 
 def parse_csv(content):
     text=content.decode('utf-8-sig',errors='replace')
-    reader=csv.DictReader(text.splitlines())
+    lines=text.splitlines()
+    # Bank exports often put account details above the column headings.
+    for start,line in enumerate(lines[:30]):
+        cells=[re.sub(r'[^a-z]','',c.lower()) for c in next(csv.reader([line]),[])]
+        if any('date' in c for c in cells) and any(c.startswith(('debit','credit','amount','withdrawal','deposit','money','transactionamount','dr','cr')) for c in cells):
+            lines=lines[start:];break
+    reader=csv.DictReader(lines)
     if not reader.fieldnames:raise ValueError('No column headings were found in the CSV.')
     fields={re.sub(r'[^a-z]','',str(f).lower()):f for f in reader.fieldnames}
     def col(*names):
         for name in names:
             if name in fields:return fields[name]
         return None
-    dc=col('date','transactiondate','valuedate','posteddate'); ds=col('description','narration','details','remarks','transactiondetails'); debit=col('debit','withdrawal','withdrawals','dr','moneyout');credit=col('credit','deposit','deposits','cr','moneyin');amt=col('amount','transactionamount');direction_col=col('direction','type','transactiontype','drcr')
+    dc=col('date','transactiondate','transdate','txndate','valuedate','posteddate'); ds=col('description','narration','details','remarks','transactiondetails'); debit=col('debit','debitamount','debitngn','withdrawal','withdrawals','dr','moneyout');credit=col('credit','creditamount','creditngn','deposit','deposits','cr','moneyin');amt=col('amount','transactionamount');direction_col=col('direction','type','transactiontype','drcr')
     if not dc or not ds or not ((debit or credit) or amt):raise ValueError('The CSV needs date, description, and debit/credit or amount columns.')
     tx=[];skipped=0
     for i,row in enumerate(reader):
@@ -151,10 +157,15 @@ def parse_pdf(content):
 
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self,*a,**kw): super().__init__(*a,directory=str(ROOT),**kw)
+    def end_headers(self):
+        # Always revalidate, so a preview never runs stale files.
+        if self.command in ('GET','HEAD'):self.send_header('Cache-Control','no-cache')
+        super().end_headers()
     def do_POST(self):
         if urlparse(self.path).path!='/api/parse':self.send_error(404);return
         size=int(self.headers.get('Content-Length','0'))
-        if size<1 or size>MAX_FILE:self._json(413,{'error':'File must be smaller than 12 MB.'});return
+        if size<1:self._json(422,{'error':'That file is empty. Download the statement again, then retry.'});return
+        if size>MAX_FILE:self._json(413,{'error':'File must be smaller than 12 MB.'});return
         content=self.rfile.read(size)
         filename=self.headers.get('X-File-Name','').lower()
         try:

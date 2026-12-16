@@ -35,7 +35,8 @@ class handler(BaseHTTPRequestHandler):
                           'elapsed_seconds':round(time.monotonic()-self.started,1)}),flush=True)
 
     def _process(self):
-        if not os.environ.get('GEMINI_API_KEY'):
+        # CSV files are read by rules; only PDF reading needs the AI key.
+        if not self.headers.get('X-File-Name','').lower().endswith('.csv') and not os.environ.get('GEMINI_API_KEY'):
             self.reply(503,{'error':'The statement reader is not configured on this deployment.'});return
         try:
             size=int(self.headers.get('Content-Length','0'))
