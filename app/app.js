@@ -8,7 +8,7 @@ const MAX_MB=isLocal?12:4;
 const day=value=>{const d=new Date(value+'T12:00:00');return Number.isNaN(d.getTime())?String(value):d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
 const plural=(n,word)=>n+' '+word+(n===1?'':'s');
 const state={view:'welcome',intro:0,transactions:[],source:'',warnings:[],isDemo:false,filter:'All',search:'',modal:null,reports:readList('nawa-reports-v2'),reportId:null,reportOrigin:'review',onboarded:localStorage.getItem('nawa-onboarded')==='1',returnTo:'home'};
-const PREVIEW_VERSION='2026-12-16-buttons-31';
+const PREVIEW_VERSION='2026-12-16-padding-32';
 if(localStorage.getItem('nawa-preview-version')===PREVIEW_VERSION&&state.onboarded)state.view='home';
 if(typeof location!=='undefined'){const intro=new URLSearchParams(location.search).get('intro');if(intro!==null){state.view='welcome';state.intro=Math.min(2,Math.max(0,Number(intro)||0))}}
 const store=()=>localStorage.setItem('nawa-reports-v2',JSON.stringify(state.reports));

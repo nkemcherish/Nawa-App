@@ -156,3 +156,11 @@ button:disabled{opacity:.6;cursor:default}
 
 /* Buttons: 48px tall, 16px at the sides. */
 #app button.primary,#app button.outline,#app button.softbtn,#app button.processing-cancel{height:48px!important;min-height:48px!important;padding:0 16px!important;font-size:14px;line-height:1;white-space:nowrap}
+
+
+/* One inset everywhere: 16px inside every card, sheet and field. */
+.modal{padding:16px 16px max(16px,env(safe-area-inset-bottom))}
+.reading-details p{padding:16px}
+.surface>.row>.linkbtn.danger,.surface .linkbtn.danger{margin:-12px 0;padding-left:0;padding-right:0;justify-content:flex-end}
+.uploadbox>.glyph,.uploadbox>i,.empty.surface>i{display:block;line-height:1}
+.profile-screen .settingsitem.theme-setting select{border:0;background-color:transparent!important;padding:0 24px 0 8px;background-position:right 0 center!important;text-align:right;text-align-last:right}
