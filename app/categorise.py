@@ -9,10 +9,10 @@ import re
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 from processing_budget import check_budget,io_timeout,ProcessingTimeout
-from recipient_logic import prepare_recipients,group_repeated_recipients
+from recipient_logic import prepare_recipients
 
-CATEGORIES = ['Food & drinks', 'Transport', 'Bills & utilities', 'Housing', 'Shopping',
-              'Subscriptions', 'Health', 'Family support', 'Other spending']
+CATEGORIES = ['Food & drinks', 'Transport', 'Bills & utilities', 'Rent', 'Shopping',
+              'Subscriptions', 'Health', 'Gifts', 'Family support', 'Other spending']
 
 
 def explicit_purpose(description):
@@ -29,7 +29,8 @@ def explicit_purpose(description):
         ('Bills & utilities',r'\b(?:electric(?:ity)?|power|airtime|data\s+bundle|dstv|internet)\b'),
         ('Subscriptions',r'\b(?:netflix|spotify|subscriptions?)\b'),
         ('Shopping',r'\b(?:shopping|jumia|amazon|skincare|cosmetics?)\b'),
-        ('Housing',r'\b(?:rent|landlord)\b'),
+        ('Rent',r'\b(?:rent|landlord)\b'),
+        ('Gifts',r'\bgifts?\b'),
         ('Health',r'\b(?:pharmacy|hospital|clinic|medicin(?:e|es)|medical)\b'),
         ('Other spending',r'\b(?:vat\s+charge|stamp\s+duty|transfer\s+fee|bank\s+charges?|card\s+issuance)\b'),
     ]
@@ -41,7 +42,6 @@ def explicit_purpose(description):
 def categorise(transactions):
     prepare_recipients(transactions)
     warnings=_categorise_purposes(transactions)
-    group_repeated_recipients(transactions)
     return warnings
 
 

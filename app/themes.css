@@ -49,3 +49,110 @@
 .profile-screen .theme-setting select{height:36px;min-height:36px;padding:0 10px;margin:0;font-family:inherit;font-size:14px;font-weight:600;line-height:20px;border-radius:12px;max-width:130px}
 .profile-screen .section-title{margin:22px 0 12px}
 .profile-screen .backup-note{margin:4px 0 16px}
+
+/* December polish: one corner radius, 44px targets, dialogs pinned to the screen. */
+.primary,.outline,.softbtn,.back,.processing-cancel,.tx-select,.roundicon,.tx-icon,.premium-footer .primary,.home-actions .primary,.home-actions .outline,.reading-details p,.modal .primary,.modal .outline{border-radius:var(--card-radius)!important}
+.lead{margin:20px 0 22px}
+.back{min-width:44px;min-height:44px}
+.linkbtn,.reading-details summary{min-height:44px;min-width:44px}
+.reading-details summary{display:flex;align-items:center;gap:8px}
+.reading-details summary::before{content:'+';font-weight:600}.reading-details[open] summary::before{content:'\2212'}
+.privacy-link{display:inline-flex;align-items:center}
+.premium-progress>button{min-height:44px;min-width:32px}
+.theme-setting select{min-height:44px!important;height:44px!important}
+.modalshade{position:fixed!important;inset:0!important;z-index:60}
+.modal{max-height:85dvh;overflow:auto}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--forest);outline-offset:2px}
+button:disabled{opacity:.6;cursor:default}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:100;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100% - 32px);min-height:48px;padding:8px 18px;background:#173d32;color:#f7f4ec;border-radius:var(--card-radius);font-size:13px;box-shadow:0 8px 25px #0002}
+.toast button{min-height:44px;min-width:44px;border:0;background:transparent;color:#c7db9a;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
+[data-theme=dark] .track{background:#35443a}[data-theme=dark] .fill{background:#c7db9a}
+.privacy-link{display:flex;width:max-content;margin:0}
+.profile-screen .section-title:first-of-type{margin-top:28px}
+[data-theme=dark] .reading-details{color:#abb7a7}
+
+/* Spacing system: 16px page gutter, 32px between sections, 12px within, 20px card padding. */
+.screen:not(.processing-screen){padding-left:16px;padding-right:16px}
+.hero{margin-left:-16px;margin-right:-16px;padding:calc(28px + env(safe-area-inset-top)) 16px 32px}
+.premium-welcome,.processing-screen{padding-left:16px;padding-right:16px}
+.headrow{min-height:48px;margin:8px 0 24px;gap:12px}
+.headrow p{margin:2px 0 0}.headrow h2{margin:0}
+.lead{margin:0 0 20px}
+.section-title,.hero-screen>.section-title,.profile-screen .section-title,.profile-screen .section-title:first-of-type{margin:32px 0 12px}
+.section-title h2,.section-title h3{margin:0}
+.profile-screen .headrow+.section-title{margin-top:0}
+.surface{padding:20px}
+.surface:has(>.category-link),.category-payments,.hero-screen>.surface{padding:4px 20px}
+.insight{padding:20px}.reporthero{padding:24px}
+.notice{padding:16px;margin-top:12px}
+.notice:has(.linkbtn){padding-bottom:4px}
+.notice .linkbtn{display:flex;align-items:center;width:max-content;margin:0;padding:0}
+.home-actions{margin-top:20px}
+.review-stack{margin:16px 0 24px;gap:12px}
+.reading-details{margin-top:8px}
+.category-summary{padding:0}
+.actionrow{gap:12px}
+/* Text-only buttons line up with the card edge, not with their tap area. */
+.surface .linkbtn.danger{margin-right:-8px}
+.section-title .linkbtn{margin:-10px -6px -10px 0}
+.pill{white-space:nowrap}
+.hero h1.hero-title{font-size:clamp(28px,9vw,35px);line-height:1.18;margin:12px 0}
+
+/* Dropdowns: our own chevron with room around it. */
+.tx-select,.theme-setting select,.profile-screen .theme-setting select{-webkit-appearance:none;appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23173d32' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 16px center!important;background-size:16px!important;text-overflow:ellipsis}
+.review-card .tx-select{min-height:52px;padding:0 48px 0 16px;margin-top:8px;font-size:14px}
+.profile-screen .theme-setting select{padding:0 40px 0 14px;background-position:right 12px center!important}
+[data-theme=dark] .tx-select,[data-theme=dark] .theme-setting select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23d3e5bd' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important}
+
+/* Onboarding art: stacked and centred, so the line never breaks word by word. */
+.premium-brand-art{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:32px;text-align:center}
+.premium-brand-art .brand-rule{display:none}
+.premium-brand-art .art-word{font-size:30px;line-height:1.25}
+.premium-header .linkbtn{margin-right:-8px}
+
+@media(max-height:760px){
+ .premium-welcome .premium-copy h1{font-size:25px}
+ .premium-welcome .premium-copy p{font-size:13px;line-height:1.55}
+ .premium-welcome .illustration{min-height:0;padding:12px 0}
+ .premium-brand-art{min-height:0;gap:20px}
+ .premium-brand-art .brand-disc{width:128px;height:128px}
+ .premium-brand-art .brand-disc img{width:96px;height:104px}
+ .premium-brand-art .art-word{font-size:22px}
+ .premium-organise,.premium-report{min-height:0;zoom:.82}
+}
+@media(max-width:350px){
+ .screen:not(.processing-screen){padding-left:16px;padding-right:16px}
+ .hero{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
+ .home-actions .primary,.home-actions .outline{padding:16px 8px!important;font-size:12px;white-space:nowrap;gap:6px}
+ .actionrow .primary,.actionrow .outline,.actionrow .softbtn{padding-left:8px;padding-right:8px;font-size:13px}
+ .row>.mini-label{display:none}
+ .surface,.insight,.reporthero{padding:16px}
+ .surface:has(>.category-link),.category-payments,.hero-screen>.surface{padding:4px 16px}
+}
+@media(max-height:700px){
+ .premium-welcome{padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom))}
+ .premium-welcome .premium-copy{margin-top:12px}
+ .premium-welcome .premium-copy h1{font-size:22px;margin:8px 0}
+ .premium-welcome .premium-copy p{font-size:12px;margin:0}
+ .premium-welcome .illustration{padding:8px 0}
+ .premium-organise,.premium-report{zoom:.62}
+ .premium-welcome .premium-progress{margin-bottom:8px}
+ .premium-welcome .premium-signoff,.premium-welcome .preview-caption{display:none}
+}
+
+.premium-welcome{height:100dvh;overflow-y:auto}
+.premium-welcome .premium-stage.illustration{flex:1 1 0;min-height:110px}
+.premium-stage>div{min-height:0;flex-shrink:0}
+.surface .actionrow .outline,.surface .actionrow .softbtn{padding-left:6px;padding-right:6px;font-size:13px;white-space:nowrap}
+
+/* Cards: the same 16px above, below and beside the content. List rows carry their own gap. */
+.surface,.insight,.reporthero,.notice,.uploadbox,.latest-report-card{padding:16px}
+.surface:has(>.category-link),.surface:has(>.tx),.surface:has(>.feature),.category-payments,.hero-screen>.surface{padding:0 16px}
+.surface>.category-link,.surface>.tx,.surface>.feature{padding:16px 0;margin:0;min-height:0}
+.surface>:first-child,.insight>:first-child,.notice>:first-child,.uploadbox>:first-child,.reporthero>:first-child{margin-top:0}
+.surface>:last-child,.insight>:last-child,.notice>:last-child,.uploadbox>:last-child,.reporthero>:last-child{margin-bottom:0}
+.insight>.eyebrow,.reporthero>.eyebrow{display:block;line-height:1.4}
+.surface>.row>.linkbtn.danger{margin-block:-12px}
+
+/* Buttons: 48px tall, 16px at the sides. */
+#app button.primary,#app button.outline,#app button.softbtn,#app button.processing-cancel{height:48px!important;min-height:48px!important;padding:0 16px!important;font-size:14px;line-height:1;white-space:nowrap}

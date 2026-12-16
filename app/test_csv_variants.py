@@ -15,3 +15,7 @@ class CsvVariantTests(unittest.TestCase):
         tx,warnings=parse_csv(b'Date,Description,Amount\n01/10/2026,Invalid,NaN\n02/10/2026,Invalid,Infinity\n')
         self.assertEqual(tx,[])
         self.assertIn('2 rows',warnings[0])
+
+    def test_bank_export_headings_below_account_details(self):
+        tx,_=parse_csv(b'Account Name,Test Person\nPeriod,October\n\nTrans Date,Narration,Debit Amount,Credit Amount\n05-Oct-2026,Bolt ride,4200,\n')
+        self.assertEqual([(t['date'],t['amount']) for t in tx],[('2026-10-05',4200)])
