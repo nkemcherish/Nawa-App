@@ -9,7 +9,7 @@ import re
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 from processing_budget import check_budget,io_timeout,ProcessingTimeout
-from recipient_logic import prepare_recipients
+from recipient_logic import prepare_recipients,group_repeated_recipients
 
 CATEGORIES = ['Food & drinks', 'Transport', 'Bills & utilities', 'Rent', 'Shopping',
               'Subscriptions', 'Health', 'Gifts', 'Family support', 'Other spending']
@@ -42,6 +42,7 @@ def explicit_purpose(description):
 def categorise(transactions):
     prepare_recipients(transactions)
     warnings=_categorise_purposes(transactions)
+    group_repeated_recipients(transactions)
     return warnings
 
 

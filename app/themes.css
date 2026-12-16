@@ -164,3 +164,36 @@ button:disabled{opacity:.6;cursor:default}
 .surface>.row>.linkbtn.danger,.surface .linkbtn.danger{margin:-12px 0;padding-left:0;padding-right:0;justify-content:flex-end}
 .uploadbox>.glyph,.uploadbox>i,.empty.surface>i{display:block;line-height:1}
 .profile-screen .settingsitem.theme-setting select{border:0;background-color:transparent!important;padding:0 24px 0 8px;background-position:right 0 center!important;text-align:right;text-align-last:right}
+/* Two actions in a card sit side by side, and stack when a label needs the room. */
+.surface>.actionrow{flex-wrap:wrap}.surface>.actionrow>button{flex:1 1 140px}
+
+/* Two buttons, everywhere. Primary: green fill. Secondary: white fill with a hairline. */
+#app button.primary,#app button.secondary{display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;width:100%;height:48px!important;min-height:48px!important;padding:0 16px!important;border:1px solid transparent!important;border-radius:12px!important;box-shadow:none!important;font:600 14px/1 Inter,system-ui,sans-serif!important;letter-spacing:0;white-space:nowrap;cursor:pointer;margin-inline:0}
+#app button.primary i,#app button.secondary i{font-size:18px;line-height:1;flex-shrink:0}
+#app button.primary{background:#173d32!important;color:#f7f4ec!important}
+#app button.secondary{background:#fff!important;color:#173d32!important;border-color:#d9d7cd!important}
+#app button.secondary.danger{color:#a04a38!important}
+[data-theme=dark] #app button.primary{background:#c7db9a!important;color:#173d32!important}
+[data-theme=dark] #app button.secondary{background:#1c2a21!important;color:#edf0e7!important;border-color:#4a5d47!important}
+[data-theme=dark] #app button.secondary.danger{color:#eea595!important}
+/* The first welcome screen is green, so its primary uses the light green. */
+#app .premium-step-0 button.primary{background:#c7db9a!important;color:#173d32!important}
+#app button.premium-back{margin:12px 0 0}
+#app .home-actions button.primary,#app .home-actions button.secondary{padding:0 8px!important;gap:6px}
+.notice>button.secondary{margin-top:12px}
+.surface>.actionrow>button{flex:1 1 140px}
+
+/* Details: the longer home action gets the room, and both keep their side padding. */
+#app .home-actions{display:flex;flex-wrap:wrap}
+#app .home-actions button.primary{flex:1.25 1 176px}
+#app .home-actions button.secondary{flex:1 1 128px}
+/* Text links end on the same 16px edge as the cards below them. */
+#app .section-title>.linkbtn{padding-inline:0!important;margin-inline:0!important}
+/* Welcome: the main button stays put between steps. */
+#app .premium-signoff{display:flex;align-items:center;justify-content:center;height:48px;margin:12px 0 0}
+/* Dark mode: sheets and toasts need an edge, and destructive rows stay red. */
+[data-theme=dark] #app .modal{background:#1c2a21!important;border-top:1px solid #4a5d47}
+[data-theme=dark] .toast{background:#2c4234!important;border:1px solid #4a5d47}
+[data-theme=dark] #app .settingsitem.danger{color:#eea595!important}
+/* When a card's two actions stack, the primary one sits on top. */
+.surface>.actionrow:has(>.primary){flex-wrap:wrap-reverse}
